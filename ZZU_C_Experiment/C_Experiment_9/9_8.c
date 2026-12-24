@@ -43,9 +43,10 @@ int main(void)
 {
     double a, b, c, x1, x2;
     printf("请输入a, b, c: ");
-    if (scanf("%lf %lf %lf", &a, &b, &c) != 3)
+    if (scanf("%lf %lf %lf", &a, &b, &c) != 3 ||
+        !isfinite(a) || !isfinite(b) || !isfinite(c))
     {
-        fputs("请输入三个系数。\n", stderr);
+        fputs("请输入三个有限的数。\n", stderr);
         return 1;
     }
     
