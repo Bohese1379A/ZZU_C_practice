@@ -11,10 +11,12 @@
 int main(void)
 {
     double a, b, c;
-    if (scanf("%lf %lf %lf", &a, &b, &c) == 3)
+    if (scanf("%lf %lf %lf", &a, &b, &c) == 3 &&
+        isfinite(a) && isfinite(b) && isfinite(c))
     {
         if (a == 0)
         {
+            puts("Not a quadratic equation");
             if (b != 0)
                 printf("one root: %.6f\n", -c / b);
             else
@@ -28,8 +30,17 @@ int main(void)
             else if (D == 0)
                 printf("x=%.6f\n", -b / (2 * a));
             else
-                printf("complex roots: %.6f+%.6fi and %.6f-%.6fi\n", -b / (2 * a), sqrt(-D) / (2 * a), -b / (2 * a), sqrt(-D) / (2 * a));
+            {
+                double real = -b / (2 * a);
+                double imaginary = sqrt(-D) / (2 * fabs(a)); // 取非负虚部，共轭根分别加减它。
+                printf("complex roots: %.6f+%.6fi and %.6f-%.6fi\n", real, imaginary, real, imaginary);
+            }
         }
+    }
+    else
+    {
+        fputs("Input error: expected three finite numbers\n", stderr);
+        return 1;
     }
     return 0;
 }

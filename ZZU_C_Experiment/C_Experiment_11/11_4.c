@@ -22,7 +22,8 @@ int main(void)
     }
     else
     {
-        printf("错误：请输入1-12之间的整数\n");
+        fprintf(stderr, "错误：请输入1-12之间的整数\n");
+        return 1;
     }
     
     return 0;

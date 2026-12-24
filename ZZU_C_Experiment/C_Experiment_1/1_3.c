@@ -6,16 +6,17 @@
  * 代码逻辑：循环五次，逐次检查输入、更新 sum，最后输出平方和。
  */
 #include <stdio.h>
+#include <math.h>
 
 int main(void)
 {
     double x, sum = 0;
     for (int i = 0; i < 5; ++i)
     {
-        if (scanf("%lf", &x) != 1)
+        if (scanf("%lf", &x) != 1 || !isfinite(x))
         {
-            printf("Please input 5 numbers\n");
-            return 0;
+            fprintf(stderr, "Input error: expected five finite numbers\n");
+            return 1;
         }
         sum += x * x;
     }

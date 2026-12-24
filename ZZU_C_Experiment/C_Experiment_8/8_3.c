@@ -6,6 +6,7 @@
  * 代码逻辑：校验阶数，遍历全部位置写入 1 或 0，再输出方阵。
  */
 #include <stdio.h>
+#include "../common/lab_input.h"
 
 #define MAX_SIZE 10
 
@@ -14,7 +15,7 @@ int main(void)
     int n, matrix[MAX_SIZE][MAX_SIZE];
     
     printf("请输入n (1-%d): ", MAX_SIZE);
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_SIZE)
+    if (!lab_read_int(&n) || n < 1 || n > MAX_SIZE)
     {
         fprintf(stderr, "方阵阶数必须是 1 到 %d 的整数。\n", MAX_SIZE);
         return 1;
